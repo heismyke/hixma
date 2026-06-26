@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Clock, Smartphone, Users } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
@@ -12,58 +12,90 @@ import { ValueAccordion } from "@/components/sections/ValueAccordion";
 import { faqs, industries, packages, portfolio, processSteps, services, testimonials } from "@/data/site";
 import { usePageTitle } from "./usePageTitle";
 
+const staggerGroup = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+const revealItem = {
+  hidden: { opacity: 0, y: 18 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: "easeOut" },
+  },
+};
+
 export function Home() {
   usePageTitle("Hixma Studio | Affordable Websites for Small Businesses");
 
   return (
     <>
-      <section className="texture-grid bg-soft-white px-5 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }}>
-            <p className="mb-5 inline-flex rounded-full border border-line bg-panel/70 px-4 py-2 text-sm font-extrabold uppercase text-violet">
-              Websites for startups and small businesses
-            </p>
-            <h1 className="display-tight text-6xl text-ink sm:text-7xl lg:text-8xl">
-              Affordable websites <span className="text-muted">that make your business look</span> ready to buy from
+      <section className="texture-grid relative overflow-hidden bg-soft-white px-5 py-20 sm:px-6 lg:px-8 lg:py-28">
+        <div className="absolute left-1/2 top-0 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-violet/5 blur-[130px] pointer-events-none" />
+
+        <div className="relative mx-auto max-w-7xl">
+          <motion.div 
+            initial={{ opacity: 0, y: 16 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ duration: 0.6 }}
+          >
+            <h1 className="display-tight max-w-7xl text-[clamp(4.5rem,14vw,11rem)] font-black uppercase leading-[0.82] tracking-normal text-ink">
+              Hixma Studio
             </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-muted">
-              Get a clean, modern website with clear services, WhatsApp contact, quote forms, and launch support without agency stress or confusing technical talk.
-            </p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <Button href="/contact">Get a Free Quote</Button>
-              <Button href="/pricing" variant="secondary">View Website Packages</Button>
+
+            <div className="mt-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+              <div className="flex max-w-4xl flex-col gap-7 xl:flex-row xl:items-end">
+                <p className="max-w-xl text-base leading-7 text-muted sm:text-lg">
+                  We build websites and products that are clear, fast, and ready to use. Strategy, design, development, and launch handled by a focused studio that cares about the finished work.
+                </p>
+
+                <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+                  <Button href="/contact">Start a Project</Button>
+                  <Button href="/portfolio" variant="secondary">View Work</Button>
+                </div>
+              </div>
+
+              <div className="flex flex-col border-y border-line/70 text-sm font-black uppercase text-ink sm:flex-row lg:w-[390px] lg:flex-col lg:border-y-0">
+                {[
+                  { label: "Build window", value: "5-10 days", icon: Clock },
+                  { label: "Contact flow", value: "24/7", icon: Smartphone },
+                  { label: "Built for", value: "Small teams", icon: Users },
+                ].map((stat) => {
+                  const Icon = stat.icon;
+
+                  return (
+                    <div key={stat.label} className="flex flex-1 items-center justify-between gap-5 border-line py-5 sm:border-r sm:px-5 sm:last:border-r-0 lg:border-b lg:border-r-0 lg:px-0 lg:last:border-b-0">
+                      <div className="flex items-center gap-2 text-muted">
+                        <Icon className="h-4 w-4 text-violet" />
+                        <span>{stat.label}</span>
+                      </div>
+                      <span className="text-right text-ink">{stat.value}</span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </motion.div>
 
-          <motion.div className="relative" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.75 }}>
-            {/* Glowing spheres */}
-            <div className="absolute -top-10 -right-10 h-72 w-72 rounded-full bg-violet/10 blur-[80px] pointer-events-none" />
-            <div className="absolute -bottom-10 -left-10 h-72 w-72 rounded-full bg-violet/5 blur-[80px] pointer-events-none" />
-            
-            <div className="relative rounded-lg border border-line bg-panel p-5 shadow-lift">
-              <div className="rounded-md border border-line bg-panel-soft p-6 text-ink">
-                <div className="flex items-center justify-between">
-                  <span className="h-3 w-24 rounded bg-line" />
-                  <span className="rounded bg-violet px-3 py-2 text-xs font-black text-soft-white">LIVE</span>
-                </div>
-                <div className="mt-12 h-14 max-w-sm rounded bg-ink/20" />
-                <div className="mt-4 h-5 max-w-md rounded bg-line" />
-                <div className="mt-8 grid grid-cols-3 gap-3">
-                  {[1, 2, 3].map((item) => <span key={item} className="h-28 rounded-md bg-soft-white" />)}
-                </div>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-4">
-                <div className="rounded-md bg-soft-white p-5">
-                  <p className="text-3xl font-black text-violet">5-10</p>
-                  <p className="mt-1 text-sm font-bold text-muted">business day starter launches</p>
-                </div>
-                <div className="rounded-md bg-soft-white p-5">
-                  <p className="text-3xl font-black text-ink">24/7</p>
-                  <p className="mt-1 text-sm font-bold text-muted">WhatsApp inquiry path</p>
-                </div>
-              </div>
-            </div>
+          <motion.div
+            className="mt-14 overflow-hidden rounded-lg border border-line bg-panel shadow-lift"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+          >
+            <img
+              src="/pexels-jakubzerdzicki-36496927.jpg"
+              alt="Developer workstation with code on a screen"
+              className="h-[280px] w-full object-cover object-center sm:h-[380px] lg:h-[520px]"
+            />
           </motion.div>
+
         </div>
       </section>
 
@@ -75,21 +107,37 @@ export function Home() {
 
       <Section>
         <SectionHeader title="Who we help" description="Built for business owners who need a credible website quickly, not a long agency process." />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <motion.div
+          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          variants={staggerGroup}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.25 }}
+        >
           {industries.map((industry) => (
-            <div key={industry} className="rounded-lg border border-line bg-panel p-6 shadow-soft">
+            <motion.div key={industry} variants={revealItem} className="rounded-lg border border-line bg-panel p-6 shadow-soft">
               <CheckCircle2 className="h-6 w-6 text-violet" />
               <p className="mt-5 text-xl font-black">{industry}</p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </Section>
 
       <Section className="bg-panel">
         <SectionHeader title="Simple services that cover the full launch" description="Everything is designed around getting found, building trust, and turning visitors into inquiries." centered />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {services.map((service) => <FeatureCard key={service.title} icon={service.icon} title={service.title} text={service.description} />)}
-        </div>
+        <motion.div
+          className="grid gap-6 md:grid-cols-2 lg:grid-cols-4"
+          variants={staggerGroup}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          {services.map((service) => (
+            <motion.div key={service.title} variants={revealItem}>
+              <FeatureCard icon={service.icon} title={service.title} text={service.description} />
+            </motion.div>
+          ))}
+        </motion.div>
       </Section>
 
       <Section>
@@ -98,36 +146,72 @@ export function Home() {
 
       <Section className="bg-soft-white">
         <SectionHeader title="How it works" description="A clear step-by-step process that keeps the project moving." centered />
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div
+          className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+          variants={staggerGroup}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           {processSteps.slice(0, 6).map((step, index) => (
-            <article key={step.title} className="rounded-lg border border-line bg-panel p-7 shadow-soft">
+            <motion.article key={step.title} variants={revealItem} className="rounded-lg border border-line bg-panel p-7 shadow-soft">
               <p className="display-tight text-5xl text-violet">{String(index + 1).padStart(2, "0")}</p>
               <h3 className="mt-5 text-xl font-black">{step.title}</h3>
               <p className="mt-3 leading-7 text-muted">{step.text}</p>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
       </Section>
 
       <Section>
         <SectionHeader title="Featured demo projects" description="Example website directions for real small-business niches." />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {portfolio.slice(0, 3).map((project) => <PortfolioCard key={project.title} project={project} />)}
-        </div>
+        <motion.div
+          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          variants={staggerGroup}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          {portfolio.slice(0, 3).map((project) => (
+            <motion.div key={project.title} variants={revealItem}>
+              <PortfolioCard project={project} />
+            </motion.div>
+          ))}
+        </motion.div>
       </Section>
 
       <Section className="bg-panel">
         <SectionHeader title="Website packages" description="Clear options for different launch stages." centered />
-        <div className="grid gap-6 lg:grid-cols-3">
-          {packages.map((plan) => <PricingCard key={plan.name} plan={plan} />)}
-        </div>
+        <motion.div
+          className="grid gap-6 lg:grid-cols-3"
+          variants={staggerGroup}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          {packages.map((plan) => (
+            <motion.div key={plan.name} variants={revealItem}>
+              <PricingCard plan={plan} />
+            </motion.div>
+          ))}
+        </motion.div>
       </Section>
 
       <Section>
         <SectionHeader title="What business owners say" centered />
-        <div className="grid gap-6 lg:grid-cols-3">
-          {testimonials.map((testimonial) => <TestimonialCard key={testimonial.name} {...testimonial} />)}
-        </div>
+        <motion.div
+          className="grid gap-6 lg:grid-cols-3"
+          variants={staggerGroup}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          {testimonials.map((testimonial) => (
+            <motion.div key={testimonial.name} variants={revealItem}>
+              <TestimonialCard {...testimonial} />
+            </motion.div>
+          ))}
+        </motion.div>
       </Section>
 
       <Section className="bg-panel">

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { clsx } from "clsx";
+import { motion } from "framer-motion";
 
 type SectionProps = {
   children: ReactNode;
@@ -9,9 +10,16 @@ type SectionProps = {
 
 export function Section({ children, className, id }: SectionProps) {
   return (
-    <section id={id} className={clsx("section-fade px-5 py-20 sm:px-6 lg:px-8 lg:py-28", className)}>
+    <motion.section
+      id={id}
+      className={clsx("px-5 py-20 sm:px-6 lg:px-8 lg:py-28", className)}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
       <div className="mx-auto max-w-7xl">{children}</div>
-    </section>
+    </motion.section>
   );
 }
 
