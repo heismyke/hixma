@@ -1,6 +1,6 @@
 import { portfolio } from "./portfolio";
 
-export const SITE_URL = "https://hixma.studio";
+export const SITE_URL = "https://www.hixmastudio.com";
 export const SOCIAL_IMAGE_URL = `${SITE_URL}/social-share.png`;
 
 type SeoRoute = {

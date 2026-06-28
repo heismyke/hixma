@@ -63,7 +63,7 @@ ${seoRoutes
   fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemap);
   fs.writeFileSync(
     path.join(distDir, "robots.txt"),
-    "User-agent: *\nAllow: /\nSitemap: https://hixma.studio/sitemap.xml\n",
+    "User-agent: *\nAllow: /\nSitemap: https://www.hixmastudio.com/sitemap.xml\n",
   );
 }
 
