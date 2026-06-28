@@ -12,7 +12,7 @@ function cleanTemplateHead(html) {
   return html
     .replace(/<title[\s\S]*?<\/title>/gi, "")
     .replace(
-      /<meta\s+(?:name|property)=["'](?:description|og:title|og:description|og:url|og:image|og:image:alt|og:image:width|og:image:height|twitter:card|twitter:title|twitter:description|twitter:image)["'][^>]*>/gi,
+      /<meta\s+(?:name|property)=["'](?:description|og:title|og:description|og:url|og:image|og:image:type|og:image:alt|og:image:width|og:image:height|twitter:card|twitter:title|twitter:description|twitter:image|twitter:image:alt)["'][^>]*>/gi,
       "",
     )
     .replace(/<link\s+rel=["']canonical["'][^>]*>/gi, "");
