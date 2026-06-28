@@ -2,8 +2,11 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import vitePrerender from "vite-plugin-prerender";
 import { canonicalUrl, getSeoRoute, prerenderRoutes, seoRoutes, SOCIAL_IMAGE_URL } from "./src/data/seoRoutes";
+
+const require = createRequire(import.meta.url);
 
 function escapeHtml(value: string) {
   return value
@@ -85,6 +88,19 @@ ${seoRoutes
   };
 }
 
+function getPuppeteerExecutablePath() {
+  if (process.env.PUPPETEER_EXECUTABLE_PATH) {
+    return process.env.PUPPETEER_EXECUTABLE_PATH;
+  }
+
+  try {
+    const puppeteer = require("puppeteer") as { executablePath: () => string };
+    return puppeteer.executablePath();
+  } catch {
+    return undefined;
+  }
+}
+
 export default defineConfig({
   plugins: [
     react(),
@@ -98,7 +114,7 @@ export default defineConfig({
         return renderedRoute;
       },
       renderer: new vitePrerender.PuppeteerRenderer({
-        executablePath: process.env.PUPPETEER_EXECUTABLE_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        executablePath: getPuppeteerExecutablePath(),
         args: ["--no-sandbox", "--disable-setuid-sandbox"],
         renderAfterTime: 1500,
         maxConcurrentRoutes: 2,
