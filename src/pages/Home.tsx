@@ -32,7 +32,7 @@ const revealItem = {
 };
 
 export function Home() {
-  usePageTitle("Hixma Studio | Affordable Websites for Small Businesses");
+  usePageTitle("Hixma Studio | Websites and Products for Businesses");
 
   return (
     <>
@@ -65,7 +65,7 @@ export function Home() {
                 {[
                   { label: "Build window", value: "5-10 days", icon: Clock },
                   { label: "Contact flow", value: "24/7", icon: Smartphone },
-                  { label: "Built for", value: "Small teams", icon: Users },
+                  { label: "Built for", value: "Businesses", icon: Users },
                 ].map((stat) => {
                   const Icon = stat.icon;
 

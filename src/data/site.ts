@@ -21,7 +21,7 @@ export const siteConfig = {
   phone: "+234 800 123 4567",
   whatsapp: "https://wa.me/2348001234567?text=Hi%20Hixma%20Studio%2C%20I%20need%20a%20website%20quote",
   description:
-    "Affordable, modern websites for startups and small businesses that need to look credible and win more customers online.",
+    "Clear, modern websites and digital products for businesses that need credible, practical work online.",
 };
 
 export const navLinks = [

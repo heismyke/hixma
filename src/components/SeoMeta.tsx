@@ -16,6 +16,7 @@ export function SeoMeta() {
       <meta property="og:description" content={route.description} />
       <meta property="og:url" content={url} />
       <meta property="og:image" content={SOCIAL_IMAGE_URL} />
+      <meta property="og:image:alt" content="Hixma Studio websites and products for businesses" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta name="twitter:card" content="summary_large_image" />
