@@ -13,10 +13,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-line bg-soft-white/90 backdrop-blur-xl">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-2" aria-label="Hixma Studio home">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-panel relative overflow-hidden shrink-0">
-            <span className="absolute inset-1.5 rounded-full border border-violet bg-violet/10" />
-            <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-violet" />
-          </div>
+          <img src="/logo.png" alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />
           <span className="text-2xl font-black tracking-tight text-ink font-display">
             hixma<span className="text-violet">.</span>
           </span>

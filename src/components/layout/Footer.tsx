@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { footerGroups, siteConfig } from "@/data/site";
 
 export function Footer() {
@@ -39,9 +39,6 @@ export function Footer() {
       </div>
       <div className="mx-auto mt-14 flex max-w-7xl flex-col justify-between gap-5 border-t border-white/10 pt-7 text-sm text-white/50 sm:flex-row">
         <p>© 2026 Hixma Studio. All rights reserved.</p>
-        <a href={siteConfig.whatsapp} className="inline-flex items-center gap-2 hover:text-white">
-          <MessageCircle aria-hidden className="h-4 w-4" /> WhatsApp us
-        </a>
       </div>
     </footer>
   );

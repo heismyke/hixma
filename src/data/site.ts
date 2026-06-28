@@ -13,6 +13,7 @@ import {
   Sparkles,
   Store,
 } from "lucide-react";
+export { portfolio } from "./portfolio";
 
 export const siteConfig = {
   name: "Hixma Studio",
@@ -112,15 +113,6 @@ export const processSteps = [
   { title: "Review and edit", text: "You request changes in plain language. We refine the pages until the message feels right." },
   { title: "Launch", text: "Your site goes live with mobile checks, metadata, forms, and WhatsApp links in place." },
   { title: "Maintain monthly", text: "Optional care plans keep content fresh, secure, backed up, and easy to update." },
-];
-
-export const portfolio = [
-  { title: "LuxeGlow Salon", category: "Salon", description: "Elegant service pages, gallery, booking CTA, and WhatsApp inquiry flow.", image: "from-[#111110] via-[#1c1c1a] to-[#2a2b25]" },
-  { title: "Pepper & Plate", category: "Restaurant", description: "Menu highlights, location details, opening hours, and delivery links.", image: "from-[#10100f] via-[#1b1b18] to-[#2e3026]" },
-  { title: "Greenfield Academy", category: "School", description: "Admissions-focused pages with programs, term dates, FAQs, and parent inquiries.", image: "from-[#111111] via-[#1f201d] to-[#303226]" },
-  { title: "PrimeNest Realty", category: "Real estate", description: "Property cards, lead forms, neighborhood trust signals, and agent contact paths.", image: "from-[#0f0f0e] via-[#1a1a19] to-[#2b2b28]" },
-  { title: "CarePoint Clinic", category: "Clinic", description: "Service overview, appointment CTA, trust blocks, and mobile-first contact flow.", image: "from-[#111210] via-[#1d1e1a] to-[#33362a]" },
-  { title: "ModaLane Fashion", category: "Fashion", description: "Lookbook-style layout, product highlights, social proof, and launch-ready pages.", image: "from-[#10100f] via-[#1a1a18] to-[#2d2f24]" },
 ];
 
 export const testimonials = [

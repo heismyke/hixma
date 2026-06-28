@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Hixma Studio social share image</title>
+  <desc id="desc">Dark Hixma Studio brand card for websites and products for businesses.</desc>
+  <rect width="1200" height="630" fill="#0d0d0c"/>
+  <path d="M0 80H1200M0 160H1200M0 240H1200M0 320H1200M0 400H1200M0 480H1200M0 560H1200M100 0V630M200 0V630M300 0V630M400 0V630M500 0V630M600 0V630M700 0V630M800 0V630M900 0V630M1000 0V630M1100 0V630" stroke="#f1efe7" stroke-opacity="0.055" stroke-width="1"/>
+  <circle cx="970" cy="110" r="220" fill="#d8e36f" opacity="0.06"/>
+  <circle cx="190" cy="455" r="180" fill="#d8e36f" opacity="0.035"/>
+  <g transform="translate(84 82)">
+    <circle cx="72" cy="72" r="70" fill="#171716" stroke="#31312f" stroke-width="6"/>
+    <circle cx="72" cy="72" r="43" fill="#23281d" stroke="#d8e36f" stroke-width="6"/>
+    <circle cx="104" cy="39" r="18" fill="#d8e36f"/>
+  </g>
+  <text x="84" y="300" fill="#f1efe7" font-family="Inter, Arial, sans-serif" font-size="88" font-weight="900" letter-spacing="-3">Hixma Studio</text>
+  <text x="88" y="372" fill="#d8e36f" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800">Websites and products for businesses</text>
+  <text x="88" y="440" fill="#9b9a94" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="500">Strategy, design, development, and launch handled by a focused studio.</text>
+  <rect x="86" y="505" width="252" height="62" rx="31" fill="#d8e36f"/>
+  <text x="122" y="546" fill="#0d0d0c" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="900">START A PROJECT</text>
+</svg>

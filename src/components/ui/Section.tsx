@@ -6,9 +6,10 @@ type SectionProps = {
   children: ReactNode;
   className?: string;
   id?: string;
+  wide?: boolean;
 };
 
-export function Section({ children, className, id }: SectionProps) {
+export function Section({ children, className, id, wide = false }: SectionProps) {
   return (
     <motion.section
       id={id}
@@ -18,7 +19,7 @@ export function Section({ children, className, id }: SectionProps) {
       viewport={{ once: true, amount: 0.18 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
-      <div className="mx-auto max-w-7xl">{children}</div>
+      <div className={clsx("mx-auto", wide ? "max-w-[1760px]" : "max-w-7xl")}>{children}</div>
     </motion.section>
   );
 }
